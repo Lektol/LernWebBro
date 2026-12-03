@@ -26,7 +26,7 @@ namespace LernWebBro.Repository
         {
             List<User> list = await GetAllAsync();
             User? user = list.FirstOrDefault(user => user.Email == email);
-            return user != null;
+            return user == null;
         }
 
         public async Task AddAsync(User user)

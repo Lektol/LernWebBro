@@ -9,7 +9,7 @@ namespace LernWebBro
     {
         public static void Main(string[] args)
         {
-            string connectionString = "Host=localhost;Port=5432;Database=Users;Username=postgres;Password=1234";
+            string connectionString = "Host=localhost;Port=5432;Database=Database;Username=postgres;Password=1234";
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddValidation();
             builder.Services.AddScoped<UserService>();
