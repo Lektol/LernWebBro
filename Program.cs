@@ -33,7 +33,7 @@ namespace LernWebBro
             app.MapGet("/api/user/{id}", async (string id, UserService userService) =>
             {
                 var userResponce = await userService.GetByIdAsync(id);
-                if(userResponce == null) return Results.BadRequest("Эмэйл уже занят");
+                if(userResponce == null) return Results.NotFound();
                 return Results.Ok(userResponce);
             });
 

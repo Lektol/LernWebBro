@@ -24,9 +24,7 @@ namespace LernWebBro.Repository
 
         public async Task<bool> IsEmailAvailable(string email)
         {
-            List<User> list = await GetAllAsync();
-            User? user = list.FirstOrDefault(user => user.Email == email);
-            return user == null;
+            return !(await _db.Users.AnyAsync(user => user.Email == email));
         }
 
         public async Task AddAsync(User user)
